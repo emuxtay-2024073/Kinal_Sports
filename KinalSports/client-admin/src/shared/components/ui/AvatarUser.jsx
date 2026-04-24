@@ -3,6 +3,15 @@ import { useNavigate, Link } from "react-router-dom";
 import { useAuthStore } from "../../../features/auth/store/authStore.js";
 import defaultAvatarImg from "../../../assets/img/avatarDefault-1749508519496.png";
 
+const isLegacyBrokenDefaultAvatar = (value) => {
+  if (!value || typeof value !== "string") return false;
+  const normalized = value.toLowerCase();
+  return (
+    normalized.includes("avatardefault-1749508519496") ||
+    normalized.includes("/image/upload/v1769785926")
+  );
+};
+
 export const AvatarUser = () => {
   const { user, logout } = useAuthStore();
   const [open, setOpen] = useState(false);
@@ -28,7 +37,9 @@ export const AvatarUser = () => {
   };
 
   const avatarSrc =
-    user?.profilePicture && user.profilePicture.trim() !== ""
+    user?.profilePicture &&
+    user.profilePicture.trim() !== "" &&
+    !isLegacyBrokenDefaultAvatar(user.profilePicture)
       ? user.profilePicture
       : defaultAvatarImg;
 
