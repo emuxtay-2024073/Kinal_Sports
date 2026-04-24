@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "SsEO/SOcD2Q=",
+  "dgSpecHash": "t+mls4p/PoI=",
   "success": true,
-  "projectFilePath": "C:\\Users\\Informatica\\Documents\\IN6AM\\KinalSports\\authenthication-service\\auth-service\\src\\AuthService.Application\\AuthService.Application.csproj",
+  "projectFilePath": "C:\\Users\\Informatica\\Desktop\\SIU\\Kinal_Sports\\KinalSports\\authenthication-service\\auth-service\\src\\AuthService.Application\\AuthService.Application.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\Informatica\\.nuget\\packages\\bouncycastle.cryptography\\2.6.2\\bouncycastle.cryptography.2.6.2.nupkg.sha512",
     "C:\\Users\\Informatica\\.nuget\\packages\\cloudinarydotnet\\1.27.7\\cloudinarydotnet.1.27.7.nupkg.sha512",

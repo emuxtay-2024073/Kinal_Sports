@@ -77,13 +77,13 @@ export const FieldModal = ({ isOpen, onClose, field }) => {
   return (
     <div className="fixed inset-0 bg-black/50 backdrop-blur-sm flex justify-center items-center z-50 px-3 sm:px-4">
       {/* CONTENEDOR */}
-      <div className="bg-white rounded-2xl shadow-2xl w-full max-w-lg md:max-w-2xl max-h-[90vh] flex flex-col overflow-hidden">
+      <div className="bg-white rounded-2xl shadow-2xl w-full max-w-3xl max-h-[92vh] flex flex-col overflow-hidden">
         {/* HEADER */}
         <div
-          className="p-4 sm:p-5 text-white sticky top-0 z-10"
+          className="p-5 sm:p-6 text-white sticky top-0 z-10"
           style={{
             background:
-              "linear-gradient(90deg, var(--main-blue) 0%, #1956a3 100%)",
+              "linear-gradient(90deg, var(--main-blue, #1f4e97) 0%, #1956a3 100%)",
           }}
         >
           <h2 className="text-xl sm:text-2xl font-bold">
@@ -97,11 +97,11 @@ export const FieldModal = ({ isOpen, onClose, field }) => {
         {/* FORM */}
         <form
           onSubmit={handleSubmit(onSubmit)}
-          className="p-4 sm:p-6 space-y-5 overflow-y-auto"
+          className="p-5 sm:p-6 space-y-5 overflow-y-auto"
         >
           {/* PREVIEW */}
           <div className="flex justify-center">
-            <div className="w-24 h-24 sm:w-28 sm:h-28 md:w-32 md:h-32 rounded-2xl bg-gray-100 border flex items-center justify-center overflow-hidden shadow-inner">
+            <div className="w-28 h-28 md:w-32 md:h-32 rounded-2xl bg-gray-100 border-2 border-gray-500/70 flex items-center justify-center overflow-hidden shadow-inner">
               {preview ? (
                 <img
                   src={preview}
@@ -127,7 +127,7 @@ export const FieldModal = ({ isOpen, onClose, field }) => {
                 Nombre del campo
               </label>
               <input
-                className="w-full px-3 py-2 rounded-lg border-2 border-gray-300 bg-gray-50 shadow-sm 
+                className="w-full px-3 py-2 rounded-lg border-2 border-gray-300 bg-gray-100 shadow-sm 
                                 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-200 transition"
                 placeholder="Ej. Cancha Central"
                 {...register("fieldName", {
@@ -151,7 +151,7 @@ export const FieldModal = ({ isOpen, onClose, field }) => {
                 Tipo de cancha
               </label>
               <select
-                className="w-full px-3 py-2 rounded-lg border-2 border-gray-300 bg-gray-50 shadow-sm 
+                className="w-full px-3 py-2 rounded-lg border-2 border-gray-300 bg-gray-100 shadow-sm 
                                 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-200 transition"
                 {...register("fieldType", {
                   required: "El tipo es obligatorio",
@@ -175,7 +175,7 @@ export const FieldModal = ({ isOpen, onClose, field }) => {
                 Capacidad
               </label>
               <select
-                className="w-full px-3 py-2 rounded-lg border-2 border-gray-300 bg-gray-50 shadow-sm 
+                className="w-full px-3 py-2 rounded-lg border-2 border-gray-300 bg-gray-100 shadow-sm 
                                 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-200 transition"
                 {...register("capacity", {
                   required: "La capacidad es obligatoria",
@@ -200,7 +200,7 @@ export const FieldModal = ({ isOpen, onClose, field }) => {
               </label>
               <input
                 type="number"
-                className="w-full px-3 py-2 rounded-lg border-2 border-gray-300 bg-gray-50 shadow-sm 
+                className="w-full px-3 py-2 rounded-lg border-2 border-gray-300 bg-gray-100 shadow-sm 
                                 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-200 transition"
                 placeholder="Q100"
                 {...register("pricePerHour", {
@@ -221,7 +221,7 @@ export const FieldModal = ({ isOpen, onClose, field }) => {
                 Descripción
               </label>
               <textarea
-                className="w-full px-3 py-2 rounded-lg border-2 border-gray-300 bg-gray-50 shadow-sm 
+                className="w-full px-3 py-2 rounded-lg border-2 border-gray-300 bg-gray-100 shadow-sm 
                                 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-200 transition"
                 placeholder="Detalles del campo..."
                 {...register("description", {
@@ -242,7 +242,7 @@ export const FieldModal = ({ isOpen, onClose, field }) => {
               </label>
               <input
                 type="file"
-                className="w-full px-3 py-2 rounded-lg border-2 border-dashed border-gray-300 bg-gray-50 
+                className="w-full px-3 py-2 rounded-lg border-2 border-dashed border-gray-300 bg-gray-100 
                                 hover:border-blue-400 focus:outline-none focus:ring-2 focus:ring-blue-200 transition cursor-pointer"
                 accept="image/*"
                 {...register("photo")}
@@ -251,7 +251,7 @@ export const FieldModal = ({ isOpen, onClose, field }) => {
           </div>
 
           {/* BOTONES */}
-          <div className="flex flex-col-reverse sm:flex-row sm:justify-end gap-3 pt-4 border-t">
+          <div className="flex flex-col-reverse sm:flex-row sm:justify-end gap-3 pt-4 border-t border-gray-400/80">
             <button
               type="button"
               onClick={() => {
@@ -259,7 +259,7 @@ export const FieldModal = ({ isOpen, onClose, field }) => {
                 setPreview(null);
                 onClose();
               }}
-              className="w-full sm:w-auto px-4 py-2 rounded-lg bg-gray-100 text-gray-600 hover:bg-gray-200 transition"
+              className="w-full sm:w-auto px-5 py-2 rounded-lg bg-gray-200 text-gray-600 hover:bg-gray-300 transition"
             >
               Cancelar
             </button>

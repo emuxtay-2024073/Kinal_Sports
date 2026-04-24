@@ -1,6 +1,9 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
-import { login as loginRequest } from '../../../shared/apis';
+import {
+    login as loginRequest,
+    register as registerRequest,
+} from '../../../shared/apis';
 import { showError } from '../../../shared/utils/toast.js';
 
 export const useAuthStore = create(
@@ -68,7 +71,7 @@ export const useAuthStore = create(
                         });
 
                         showError(message);
-                        return{success: false, error: message};
+                        return { success: false, error: message };
                     }
 
                     set({
@@ -79,14 +82,32 @@ export const useAuthStore = create(
                         isAuthenticated: true,
                         loading: false,
                     })
-                    return{success: true};
+                    return { success: true };
                 } catch (err) {
                     const message = err.response?.data?.message || "Error al iniciar sesión";
                     set({ error: message, loading: false });
                     return { success: false, error: message }
                 }
-            }//Funcion para iniciar sesion
+            },
+
+            register: async (formData) => {
+                try {
+                    set({ loading: true, error: null });
+                    const { data } = await registerRequest(formData);
+                    set({ loading: false });
+                    return {
+                        success: true,
+                        emailVerificationRequired: data?.emailVerificationRequired,
+                        data
+                    };
+                } catch (err) {
+                    const message = err.response?.data?.message || "Error al registrar usuario";
+                    set({ error: message, loading: false });
+                    return { success: false, error: message }
+                }
+            }
+
         }),//nose
-        {name: "auth-KS-IN6AM"},
+        { name: "auth-KS-IN6AM" },
     ),
 );
