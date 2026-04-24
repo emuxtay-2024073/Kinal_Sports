@@ -2,6 +2,7 @@ using AuthService.Application.Interfaces;
 using CloudinaryDotNet;
 using CloudinaryDotNet.Actions;
 using Microsoft.Extensions.Configuration;
+using System.Text.RegularExpressions;
 
 namespace AuthService.Application.Services;
 
@@ -12,6 +13,8 @@ public class CloudinaryService(IConfiguration configuration) : ICloudinaryServic
         configuration["CloudinarySettings:ApiKey"],
         configuration["CloudinarySettings:ApiSecret"]
     ));
+
+    private readonly string _uploadBaseUrl = BuildUploadBaseUrl(configuration);
 
     public async Task<string> UploadImageAsync(IFileData imageFile, string fileName)
     {
@@ -79,33 +82,75 @@ public class CloudinaryService(IConfiguration configuration) : ICloudinaryServic
 
     public string GetDefaultAvatarUrl()
     {
-        var baseUrl = configuration["CloudinarySettings:BaseUrl"] ?? "https://res.cloudinary.com/dug3apxt3/image/upload/";
-        var defaultPath = configuration["CloudinarySettings:DefaultAvatarPath"] ?? "auth_service/profiles/avatarDefault-1749508519496_oam3k3";
-        // Asegurar que tenga extensión .png
-        if (!defaultPath.EndsWith(".png"))
-            defaultPath += ".png";
-        return $"{baseUrl}{defaultPath}";
+        var configuredDefault = configuration["CloudinarySettings:DefaultAvatarPath"];
+        if (string.IsNullOrWhiteSpace(configuredDefault))
+        {
+            return string.Empty;
+        }
+
+        if (Uri.TryCreate(configuredDefault, UriKind.Absolute, out _))
+        {
+            return configuredDefault;
+        }
+
+        var defaultPath = configuredDefault.Trim().TrimStart('/');
+
+        // Si solo hay un nombre de archivo (sin carpeta/ruta), usar fallback local del frontend
+        // para evitar 404 de assets no existentes en Cloudinary.
+        if (!defaultPath.Contains('/'))
+        {
+            return string.Empty;
+        }
+
+        return $"{_uploadBaseUrl}/{defaultPath}";
     }
 
     public string GetFullImageUrl(string fileName)
     {
-        var baseUrl = configuration["CloudinarySettings:BaseUrl"]
-                      ?? "https://res.cloudinary.com/dqx1m6nxh/image/upload/";
-
         if (string.IsNullOrWhiteSpace(fileName))
         {
-            // Avatar por defecto: usar versión y sin carpeta duplicada
-            var version = "v1774318088";
-            var defaultFile = configuration["CloudinarySettings:DefaultAvatarPath"] ?? "avatarDefault-1749508519496_oam3k3";
-            if (!defaultFile.EndsWith(".png"))
-                defaultFile += ".png";
-            // Solo el filename, sin carpeta
-            var fileNameOnly = defaultFile.Split('/').Last();
-            return $"{baseUrl}{version}/{fileNameOnly}";
+            return GetDefaultAvatarUrl();
         }
 
-        // Si el nombre ya tiene extensión, respétala (imagen personalizada)
-        return $"{baseUrl}w_400,h_400,c_fill,g_auto,q_auto,f_auto/{fileName}";
+        if (Uri.TryCreate(fileName, UriKind.Absolute, out _))
+        {
+            if (IsDefaultAvatarReference(fileName))
+            {
+                return string.Empty;
+            }
+
+            return fileName;
+        }
+
+        var cleanPath = fileName.Trim().TrimStart('/');
+        return $"{_uploadBaseUrl}/w_400,h_400,c_fill,g_auto,q_auto,f_auto/{cleanPath}";
+    }
+
+    private static string BuildUploadBaseUrl(IConfiguration configuration)
+    {
+        var configuredBase = configuration["CloudinarySettings:BaseUrl"]?.Trim();
+        if (!string.IsNullOrWhiteSpace(configuredBase))
+        {
+            var match = Regex.Match(configuredBase, @"^(https?://res\.cloudinary\.com/[^/]+/image/upload)", RegexOptions.IgnoreCase);
+            if (match.Success)
+            {
+                return match.Groups[1].Value.TrimEnd('/');
+            }
+        }
+
+        var cloudName = configuration["CloudinarySettings:CloudName"]?.Trim();
+        if (!string.IsNullOrWhiteSpace(cloudName))
+        {
+            return $"https://res.cloudinary.com/{cloudName}/image/upload";
+        }
+
+        return "https://res.cloudinary.com/demo/image/upload";
+    }
+
+    private static bool IsDefaultAvatarReference(string value)
+    {
+        var normalized = value.ToLowerInvariant();
+        return normalized.Contains("avatardefault-1749508519496") || normalized.Contains("avatar_default");
     }
 
 }
