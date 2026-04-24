@@ -57,7 +57,7 @@ export const Fields = () => {
         <button
          className="bg-main-blue px-4 py-2 rounded text-white hover:opacity-90 transition"
           onClick={() => {
-           // setSelectedField(null);
+            setSelectedField(null);
             setOpenModal(true);
           }}
         >

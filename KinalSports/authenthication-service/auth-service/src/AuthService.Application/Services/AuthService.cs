@@ -28,6 +28,12 @@ public class AuthService(
     private readonly ICloudinaryService _cloudinaryService = cloudinaryService;
     public async Task<RegisterResponseDto> RegisterAsync(RegisterDto registerDto)
     {
+        // Validación mínima de contraseña
+        if (string.IsNullOrWhiteSpace(registerDto.Password) || registerDto.Password.Trim().Length < 8)
+        {
+            throw new BusinessException(ErrorCodes.INVALID_INPUT, "La contraseña debe tener al menos 8 caracteres");
+        }
+
         // Verificar si el email ya existe
         if (await userRepository.ExistsByEmailAsync(registerDto.Email))
         {
