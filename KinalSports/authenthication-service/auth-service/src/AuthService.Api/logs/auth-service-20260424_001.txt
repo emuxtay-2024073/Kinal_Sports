@@ -703,3 +703,12 @@ AuthService.Application.Exceptions.BusinessException: Email already exists
 [2026-04-24 11:13:42 INF] API de AuthService está ejecutándose en http://localhost:5269. Endpoint de salud: http://localhost:5269/api/v1/health {"SourceContext":"Program"}
 [2026-04-24 11:13:46 INF] HTTP GET /api/v1/auth/users responded 200 in 192.3195 ms {"SourceContext":"Serilog.AspNetCore.RequestLoggingMiddleware","RequestId":"0HNL24JBVPDEA:00000001","ConnectionId":"0HNL24JBVPDEA"}
 [2026-04-24 11:15:02 INF] HTTP GET /api/v1/auth/users responded 200 in 71.2096 ms {"SourceContext":"Serilog.AspNetCore.RequestLoggingMiddleware","RequestId":"0HNL24JBVPDEA:00000002","ConnectionId":"0HNL24JBVPDEA"}
+[2026-04-24 14:28:43 INF] Verificando conexión a la base de datos... {"SourceContext":"Program"}
+[2026-04-24 14:28:43 INF] Base de datos lista. Ejecutando datos semilla... {"SourceContext":"Program"}
+[2026-04-24 14:28:43 INF] Inicialización de base de datos completada exitosamente {"SourceContext":"Program"}
+[2026-04-24 14:28:44 INF] API de AuthService está ejecutándose en http://localhost:5269. Endpoint de salud: http://localhost:5269/api/v1/health {"SourceContext":"Program"}
+[2026-04-24 14:31:58 INF] HTTP OPTIONS /api/v1/auth/login responded 204 in 3.2404 ms {"SourceContext":"Serilog.AspNetCore.RequestLoggingMiddleware","RequestId":"0HNL2824BKBRF:00000001","ConnectionId":"0HNL2824BKBRF"}
+[2026-04-24 14:31:59 INF] User login succeeded {"EventId":{"Id":1002,"Name":"LogUserLoggedIn"},"SourceContext":"AuthService.Application.Services.AuthService","ActionId":"067be5c1-fa25-4ac1-b0cf-d8f9388c65f6","ActionName":"AuthService.Api.Controllers.AuthController.Login (AuthService.Api)","RequestId":"0HNL2824BKBRF:00000002","RequestPath":"/api/v1/auth/login","ConnectionId":"0HNL2824BKBRF"}
+[2026-04-24 14:31:59 INF] HTTP POST /api/v1/auth/login responded 200 in 666.1622 ms {"SourceContext":"Serilog.AspNetCore.RequestLoggingMiddleware","RequestId":"0HNL2824BKBRF:00000002","ConnectionId":"0HNL2824BKBRF"}
+[2026-04-24 14:32:13 INF] HTTP OPTIONS /api/v1/auth/users responded 204 in 0.2711 ms {"SourceContext":"Serilog.AspNetCore.RequestLoggingMiddleware","RequestId":"0HNL2824BKBRF:00000003","ConnectionId":"0HNL2824BKBRF"}
+[2026-04-24 14:32:14 INF] HTTP GET /api/v1/auth/users responded 200 in 107.4837 ms {"SourceContext":"Serilog.AspNetCore.RequestLoggingMiddleware","RequestId":"0HNL2824BKBRF:00000004","ConnectionId":"0HNL2824BKBRF"}

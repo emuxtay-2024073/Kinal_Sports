@@ -17,7 +17,7 @@ namespace AuthService.Application.Services;
 public class AuthService(
         IRefreshTokenService refreshTokenService,
     IUserRepository userRepository,
-    IRoleRepository roleRepository,
+    IRoleRepository roleRepository, 
     IPasswordHashService passwordHashService,
     IJwtTokenService jwtTokenService,
     ICloudinaryService cloudinaryService,

@@ -103,7 +103,7 @@ public class CloudinaryService(IConfiguration configuration) : ICloudinaryServic
         }
 
         return $"{_uploadBaseUrl}/{defaultPath}";
-    }
+    } 
 
     public string GetFullImageUrl(string fileName)
     {
