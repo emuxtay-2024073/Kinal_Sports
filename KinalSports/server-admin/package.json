@@ -5,10 +5,10 @@
   "main": "index.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
-    "dev": "nodemon index.js"
+    "dev": "node --watch index.js"
   },
   "keywords": [],
-  "author": "Daniel Marroquín & Los Debuggers",
+  "author": "a Marroquín & Los Debuggers",
   "license": "ISC",
   "packageManager": "pnpm@10.29.2",
   "type": "module",
@@ -28,6 +28,6 @@
     "uuid": "^13.0.0"
   },
   "devDependencies": {
-    "nodemon": "^3.1.11"
+    "nodemon": "3.1.11"
   }
 }

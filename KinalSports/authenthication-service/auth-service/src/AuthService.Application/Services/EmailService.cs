@@ -88,7 +88,7 @@ public class EmailService(IConfiguration configuration, ILogger<EmailService> lo
             var fromEmail = smtpSettings["FromEmail"];
             var fromName = smtpSettings["FromName"];
 
-            if (string.IsNullOrEmpty(host) || string.IsNullOrEmpty(username) || string.IsNullOrEmpty(password))
+            if (string.IsNullOrEmpty(host) || string.IsNullOrEmpty(username) || string.IsNullOrEmpty(password) || string.IsNullOrEmpty(fromEmail))
             {
                 logger.LogError("SMTP settings are not properly configured");
                 throw new InvalidOperationException("SMTP settings are not properly configured");

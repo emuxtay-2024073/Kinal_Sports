@@ -25,7 +25,7 @@ public static class FileValidator
         if (!AllowedImageExtensions.Contains(extension))
         {
             return (false, $"Only the following file types are allowed: {string.Join(", ", AllowedImageExtensions)}");
-        }
+        } 
 
         // Validar content type
         var allowedContentTypes = new[] { "image/jpeg", "image/jpg", "image/png", "image/webp" };

@@ -20,7 +20,7 @@ public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options
         modelBuilder.Entity<RefreshToken>(entity =>
         {
             entity.HasKey(e => e.Id);
-            entity.Property(e => e.TokenHash).IsRequired();
+            entity.Property(e => e.TokenHash).IsRequired(); 
             entity.HasIndex(e => e.TokenHash).IsUnique();
             entity.HasIndex(e => e.FamilyId);
             entity.Property(e => e.ExpiresAt).IsRequired();
