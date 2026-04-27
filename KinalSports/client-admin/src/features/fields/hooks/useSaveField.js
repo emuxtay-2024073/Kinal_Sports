@@ -1,29 +1,29 @@
-import { useFieldsStore } from "../../users/store/adminStore";
+import { useFieldsStore } from '../../users/store/adminStore';
 
 export const useSaveField = () => {
-    const createField = useFieldsStore((state) => state.createField);
-    const updateField = useFieldsStore((state) => state.updateField);
-    
-    const saveField = async (data, id) => {
-        const formData = new FormData();
+  const createField = useFieldsStore((state) => state.createField);
+  const updateField = useFieldsStore((state) => state.updateField);
 
-        formData.append("fieldName", data.fieldName);
-        formData.append("description", data.description);
-        formData.append("fieldType", data.fieldType);
-        formData.append("pricePerHour", data.pricePerHour);
-        formData.append("capacity", data.capacity);
-  
-        if (data.photo?.length > 0) {
-            formData.append("photo", data.photo[0]);
-        }
+  const saveField = async (data, id) => {
+    const formData = new FormData();
 
-        if (id) {
-            await updateField(id, formData);
-            return;
-        }
+    formData.append('fieldName', data.fieldName);
+    formData.append('description', data.description);
+    formData.append('fieldType', data.fieldType);
+    formData.append('pricePerHour', data.pricePerHour);
+    formData.append('capacity', data.capacity);
 
-        await createField(formData);
-    };
+    if (data.photo?.length > 0) {
+      formData.append('photo', data.photo[0]);
+    }
 
-    return { saveField };
+    if (id) {
+      await updateField(id, formData);
+      return;
+    }
+
+    await createField(formData);
+  };
+
+  return { saveField };
 };
